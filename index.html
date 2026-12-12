@@ -1,489 +1,496 @@
 <!DOCTYPE html>
-<!--
-  ALMEIDA. — Advocacia & Consultoria Jurídica
-  Modelo de site institucional. Campos para substituir:
-  · Nome do advogado, OAB/UF e número, formação, especializações  → procure por [ ]
-  · WhatsApp → assets/js/main.js (CONFIG.whatsapp)
-  · Retrato → salve a foto em assets/img/retrato.jpg (proporção 4:5)
-  · Foto do escritório → assets/img/escritorio.jpg (proporção 4:5)
--->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALMEIDA. — Advocacia &amp; Consultoria Jurídica</title>
-  <meta name="description" content="Atuação jurídica especializada, com responsabilidade, transparência e atenção às particularidades de cada situação.">
-  <meta name="theme-color" content="#1A323C">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A323C'/%3E%3Ctext x='14' y='46' font-family='Arial' font-weight='700' font-size='38' fill='%23fff'%3EA%3C/text%3E%3Ccircle cx='50' cy='42' r='4.5' fill='%23D0D8DC'/%3E%3C/svg%3E">
-
+  <title>Rafael Almeida — Consultoria Imobiliária em Maringá</title>
+  <meta name="description" content="Encontre casas, apartamentos e imóveis em condomínio em Maringá com curadoria e atendimento personalizado. Rafael Almeida — Consultoria Imobiliária.">
+  <meta name="theme-color" content="#101828">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101828'/%3E%3Ctext x='11' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%23fff'%3ERA%3C/text%3E%3Ccircle cx='52' cy='12' r='5' fill='%23335EEA'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="page-home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3ZM6 12V5.5A2.5 2.5 0 0 1 10.5 4M7 20l-1 2M17 20l1 2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5ZM5 12h14M5 17v2M19 17v2"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h3a1 1 0 0 1 1 1v11M3 21h18M9 7h2M9 11h2M9 15h2"/></symbol>
+  <symbol id="i-trees" viewBox="0 0 24 24"><path d="M8 21v-5M8 16a4 4 0 0 1-4-4c0-2 1.5-3 2-5a2 2 0 0 1 4 0c.5 2 2 3 2 5a4 4 0 0 1-4 4ZM17 21v-4M14 17h6l-3-6-3 6Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+  <symbol id="i-crane" viewBox="0 0 24 24"><path d="M6 21V4l14 3M6 7h14M14 7v5M12 12h4v3h-4zM3 21h8M6 10l3-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M5 21V3M5 5h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM12 12l8-4.5M12 12v9M12 12 4 7.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Ícones (traço fino, estilo outline) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
-      <symbol id="i-ear" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
-      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol>
-    </defs>
-  </svg>
-
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-  <!-- ============ CABEÇALHO ============ -->
-  <header class="header" id="topo">
-    <div class="container header__inner">
-      <a href="#inicio" class="brand" aria-label="ALMEIDA. — início">ALMEIDA<span class="brand__dot">.</span></a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#areas">Áreas de atuação</a>
-        <a href="#artigos">Artigos</a>
-        <a href="#contato">Contato</a>
-      </nav>
-
-      <a href="#contato" class="btn btn--primary btn--sm header__cta">Entre em contato</a>
-
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
-        <svg class="ico"><use href="#i-menu"/></svg>
-      </button>
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="Rafael Almeida — Consultoria Imobiliária, página inicial">
+      <span class="logo__mark">RA</span>
+      <span class="logo__txt"><b>Rafael Almeida</b><span>Consultoria Imobiliária</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html" data-nav="inicio">Início</a>
+      <a href="imoveis.html?finalidade=venda" data-nav="comprar">Comprar</a>
+      <a href="imoveis.html?finalidade=aluguel" data-nav="alugar">Alugar</a>
+      <a href="index.html#lancamentos">Lançamentos</a>
+      <a href="index.html#sobre">Sobre mim</a>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Serviços <svg class="ico"><use href="#i-chev"/></svg></button>
+        <div class="dd__menu">
+          <a href="index.html#captacao">Anuncie seu imóvel</a>
+          <a href="#" data-wa="Olá, Rafael! Gostaria de solicitar uma avaliação do meu imóvel.">Avaliação imobiliária</a>
+          <a href="#" data-wa="Olá, Rafael! Gostaria de uma curadoria de imóveis para o meu perfil.">Encontre meu imóvel</a>
+          <a href="imovel.html?cod=RA-1042#simular">Simulação de financiamento</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <a href="imoveis.html?favoritos=1" class="icon-btn" aria-label="Meus favoritos">
+        <svg class="ico"><use href="#i-heart"/></svg><span class="badge-count" data-fav-count hidden>0</span>
+      </a>
+      <a href="#" data-wa class="btn btn--primary header__cta">Fale comigo</a>
+      <button class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
     </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <nav class="container" aria-label="Menu mobile">
+      <a href="index.html">Início</a>
+      <a href="imoveis.html?finalidade=venda">Comprar</a>
+      <a href="imoveis.html?finalidade=aluguel">Alugar</a>
+      <a href="index.html#lancamentos">Lançamentos</a>
+      <a href="index.html#sobre">Sobre mim</a>
+      <div class="drawer__sub">
+        <a href="index.html#captacao">Anuncie seu imóvel</a>
+        <a href="#" data-wa="Olá, Rafael! Gostaria de solicitar uma avaliação do meu imóvel.">Avaliação imobiliária</a>
+        <a href="#" data-wa="Olá, Rafael! Gostaria de uma curadoria de imóveis para o meu perfil.">Encontre meu imóvel</a>
+        <a href="imoveis.html?favoritos=1">Meus favoritos</a>
+      </div>
+      <a href="#" data-wa class="btn btn--wa btn--block"><svg class="ico"><use href="#i-wa"/></svg>Falar pelo WhatsApp</a>
+    </nav>
+  </div>
+</header>
 
-    <div class="drawer" id="drawer" hidden>
-      <nav class="container drawer__nav" aria-label="Navegação mobile">
-        <a href="#inicio"><span>01</span>Início</a>
-        <a href="#sobre"><span>02</span>Sobre</a>
-        <a href="#areas"><span>03</span>Áreas de atuação</a>
-        <a href="#artigos"><span>04</span>Artigos</a>
-        <a href="#contato"><span>05</span>Contato</a>
-        <a href="#" data-wa class="btn btn--wa"><svg class="ico"><use href="#i-wa"/></svg>Falar pelo WhatsApp</a>
-      </nav>
-    </div>
-  </header>
+<main id="conteudo">
 
-  <main id="conteudo">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio">
-      <div class="container hero__grid">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow reveal">Advocacia &amp; Consultoria Jurídica</p>
-          <h1 class="display-xl hero__title" data-split>Seus direitos, defendidos por quem entende do assunto.</h1>
-          <p class="body-lg hero__lead reveal" style="--d:.35s">
-            Atuação jurídica especializada, com responsabilidade, transparência e atenção às particularidades de cada situação.
-          </p>
+          <span class="pill reveal"><b>Maringá · PR</b>Uma nova experiência imobiliária</span>
+          <h1 class="display-xl hero__title">
+            <span class="line"><span style="--i:0">Seu próximo</span></span>
+            <span class="line"><span style="--i:1"><em>endereço</em></span></span>
+            <span class="line"><span style="--i:2">começa aqui.</span></span>
+          </h1>
+          <p class="body-lg hero__lead reveal" style="--d:.35s">Encontre imóveis que combinam com seu estilo de vida, seus objetivos e seus próximos passos. Tecnologia e atendimento personalizado em cada etapa.</p>
           <div class="hero__actions reveal" style="--d:.45s">
-            <a href="#contato" class="btn btn--primary">Entre em contato <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a href="#areas" class="btn btn--ghost">Conheça as áreas de atuação</a>
+            <a href="imoveis.html" class="btn btn--primary">Explorar imóveis <svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a>
+            <a href="#sobre" class="btn btn--outline">Conheça seu corretor</a>
+          </div>
+          <div class="hero__meta reveal" style="--d:.55s">
+            <div><b class="num" data-count-total>7</b><span>imóveis na curadoria</span></div>
+            <div><b>6</b><span>regiões atendidas</span></div>
+            <div><b>Online</b><span>visitas por vídeo</span></div>
           </div>
         </div>
 
-        <div class="hero__visual reveal" style="--d:.2s">
-          <figure class="portrait" data-photo>
-            <img src="assets/img/retrato.jpg" alt="Rafael Almeida, advogado" width="800" height="1000">
-            <div class="portrait__fallback" aria-hidden="true">
-              <span class="portrait__glyph">§</span>
-              <span class="portrait__initials">RA</span>
-              <span class="portrait__hint">retrato.jpg · 4:5</span>
+        <div class="hero__media reveal" style="--d:.15s">
+          <div class="hero__img">
+            <img src="assets/img/hero-villa.jpg" alt="Residência contemporânea com piscina em condomínio de Maringá" width="1800" height="1200" fetchpriority="high">
+            <span class="coord"><i></i>23°25′S · 51°56′O — Maringá</span>
+          </div>
+          <a class="feature" href="imovel.html?cod=RA-1180">
+            <img src="assets/img/ra1180-villa.jpg" alt="" width="144" height="144">
+            <div class="feature__txt">
+              <small>Casa em condomínio</small>
+              <b>Residência Villa Araucária</b>
+              <span>Jardim Botânico, Maringá — PR</span>
             </div>
-          </figure>
-          <div class="plate">
             <div>
-              <p class="plate__name">Rafael Almeida</p>
-              <p class="plate__role">Advogado · OAB/UF [Número]</p>
+              <p class="feature__price">R$ 2.890.000</p>
             </div>
-            <span class="status"><i></i>Presencial e online</span>
-          </div>
-          <span class="hero__vertical" aria-hidden="true">Responsabilidade — Transparência — Proximidade</span>
+            <span class="feature__go"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
+          </a>
         </div>
       </div>
 
-      <!-- Credenciais -->
-      <div class="container">
-        <ul class="creds" id="credenciais">
-          <li class="reveal">
-            <svg class="ico ico--lg"><use href="#i-cap"/></svg>
-            <div><h2 class="title">Formação jurídica</h2><p>Sólida base acadêmica e atualização contínua em Direito.</p></div>
-          </li>
-          <li class="reveal" style="--d:.08s">
-            <svg class="ico ico--lg"><use href="#i-ear"/></svg>
-            <div><h2 class="title">Atendimento personalizado</h2><p>Escuta ativa e análise dedicada às particularidades do caso.</p></div>
-          </li>
-          <li class="reveal" style="--d:.16s">
-            <svg class="ico ico--lg"><use href="#i-shield"/></svg>
-            <div><h2 class="title">Atuação especializada</h2><p>Atuação técnica focada em demandas cíveis e empresariais.</p></div>
-          </li>
-          <li class="reveal" style="--d:.24s">
-            <svg class="ico ico--lg"><use href="#i-video"/></svg>
-            <div><h2 class="title">Presencial e online</h2><p>Reuniões no escritório ou por videoconferência.</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ÁREAS ============ -->
-    <section class="section areas" id="areas">
-      <div class="container areas__grid">
-        <div class="areas__intro">
-          <p class="eyebrow reveal">Áreas de atuação</p>
-          <h2 class="display-lg reveal">Como podemos orientar você?</h2>
-          <p class="body-lg muted reveal">Atuação jurídica em diferentes ramos do Direito, com clareza técnica e atenção individualizada.</p>
-          <div class="areas__counter reveal" aria-hidden="true">
-            <span class="areas__num" data-area-num>01</span><span class="areas__total">/06</span>
-          </div>
-        </div>
-
-        <ol class="area-list">
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito Civil">
-              <span class="area__n">01</span>
-              <span class="area__body">
-                <span class="area__title">Direito Civil</span>
-                <span class="area__desc">Orientação jurídica em relações civis, obrigações, contratos e responsabilidade civil.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito de Família">
-              <span class="area__n">02</span>
-              <span class="area__body">
-                <span class="area__title">Direito de Família</span>
-                <span class="area__desc">Atuação em questões familiares, divórcios, guarda, alimentos e relações patrimoniais.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito Empresarial">
-              <span class="area__n">03</span>
-              <span class="area__body">
-                <span class="area__title">Direito Empresarial</span>
-                <span class="area__desc">Assessoria jurídica relacionada à estruturação, contratos e atividades empresariais.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito Trabalhista">
-              <span class="area__n">04</span>
-              <span class="area__body">
-                <span class="area__title">Direito Trabalhista</span>
-                <span class="area__desc">Orientação em questões relacionadas às relações de trabalho e aos direitos trabalhistas.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito Previdenciário">
-              <span class="area__n">05</span>
-              <span class="area__body">
-                <span class="area__title">Direito Previdenciário</span>
-                <span class="area__desc">Atuação em benefícios previdenciários, aposentadorias e direitos perante a Previdência Social.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-          <li class="area reveal">
-            <a href="#contato" data-area="Direito do Consumidor">
-              <span class="area__n">06</span>
-              <span class="area__body">
-                <span class="area__title">Direito do Consumidor</span>
-                <span class="area__desc">Orientação em conflitos relacionados às relações de consumo e proteção contratual.</span>
-              </span>
-              <svg class="ico area__arrow"><use href="#i-arrow-up"/></svg>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ SOBRE ============ -->
-    <section class="section sobre" id="sobre">
-      <div class="container sobre__grid">
-        <div class="sobre__media reveal">
-          <figure class="portrait portrait--office" data-photo>
-            <img src="assets/img/escritorio.jpg" alt="Rafael Almeida em seu escritório de advocacia" width="800" height="1000" loading="lazy">
-            <div class="portrait__fallback" aria-hidden="true">
-              <span class="portrait__glyph">§</span>
-              <span class="portrait__initials">A.</span>
-              <span class="portrait__hint">escritorio.jpg · 4:5</span>
+      <!-- BUSCA -->
+      <div class="search-wrap reveal" id="smart-search">
+        <div class="search">
+          <div class="search__head">
+            <div>
+              <h2>Encontre exatamente o que procura.</h2>
+              <p>Descreva com suas palavras ou use os filtros diretos do catálogo.</p>
             </div>
-          </figure>
-          <p class="sobre__caption">“Clareza é parte do trabalho jurídico — o cliente precisa entender cada passo.”</p>
-        </div>
-
-        <div class="sobre__copy">
-          <p class="eyebrow reveal">Sobre o advogado</p>
-          <h2 class="display-lg reveal">Conheça quem está por trás da sua orientação jurídica.</h2>
-          <p class="body-lg muted reveal">
-            Rafael Almeida atua na advocacia e na consultoria jurídica com foco em comunicação clara, análise técnica criteriosa e atendimento próximo em todas as etapas.
-          </p>
-
-          <dl class="ficha reveal">
-            <div><dt>Formação acadêmica</dt><dd>[Bacharel em Direito — Instituição]</dd></div>
-            <div><dt>Especializações</dt><dd>[Pós-graduação / Área Jurídica]</dd></div>
-            <div><dt>Registro na OAB</dt><dd>OAB/UF [Número]</dd></div>
-            <div><dt>Atendimento</dt><dd>Presencial e por videoconferência</dd></div>
-          </dl>
-
-          <a href="#contato" class="btn btn--primary reveal">Agendar um atendimento <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ COMO FUNCIONA ============ -->
-    <section class="section processo" id="atendimento">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow eyebrow--dark reveal">Como funciona o atendimento</p>
-            <h2 class="display-lg reveal">Clareza e organização em quatro etapas.</h2>
+            <div class="tabs" role="tablist" aria-label="Tipo de busca">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="p-ai" id="t-ai"><svg class="ico"><use href="#i-spark"/></svg>Busca inteligente</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="p-trad" id="t-trad"><svg class="ico"><use href="#i-sliders"/></svg>Busca tradicional</button>
+            </div>
           </div>
-          <p class="body-lg reveal">Cada fase é comunicada com transparência, para que você saiba exatamente o que esperar.</p>
-        </div>
 
-        <ol class="steps" data-steps>
-          <li class="step reveal">
-            <span class="step__badge">01</span>
-            <h3 class="headline-sm">Contato inicial</h3>
-            <p>Escuta preliminar para compreender sua situação e identificar a área jurídica envolvida.</p>
-          </li>
-          <li class="step reveal" style="--d:.1s">
-            <span class="step__badge">02</span>
-            <h3 class="headline-sm">Análise jurídica</h3>
-            <p>Avaliação criteriosa dos documentos, fatos e particularidades aplicáveis ao caso.</p>
-          </li>
-          <li class="step reveal" style="--d:.2s">
-            <span class="step__badge">03</span>
-            <h3 class="headline-sm">Orientação profissional</h3>
-            <p>Apresentação objetiva das possibilidades jurídicas e dos próximos passos cabíveis.</p>
-          </li>
-          <li class="step reveal" style="--d:.3s">
-            <span class="step__badge">04</span>
-            <h3 class="headline-sm">Acompanhamento</h3>
-            <p>Comunicação transparente e acompanhamento contínuo conforme a atuação contratada.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ COMPROMISSO ============ -->
-    <section class="compromisso" aria-labelledby="compromisso-t">
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span>Responsabilidade</span><span>Transparência</span><span>Proximidade</span><span>Técnica</span><span>Ética</span><span>Clareza</span>
-          <span>Responsabilidade</span><span>Transparência</span><span>Proximidade</span><span>Técnica</span><span>Ética</span><span>Clareza</span>
-        </div>
-      </div>
-      <div class="container compromisso__inner">
-        <p class="eyebrow eyebrow--dark reveal">Compromisso profissional</p>
-        <h2 class="compromisso__quote reveal" id="compromisso-t">
-          Cada situação merece atenção, responsabilidade e <em>conhecimento jurídico.</em>
-        </h2>
-        <div class="compromisso__foot reveal">
-          <p>Trabalhamos com seriedade técnica e proximidade no atendimento para oferecer segurança em decisões relevantes.</p>
-          <a href="#contato" class="btn btn--light">Entre em contato <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ARTIGOS ============ -->
-    <section class="section artigos" id="artigos">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow reveal">Conteúdo &amp; artigos</p>
-            <h2 class="display-lg reveal">Informação jurídica para decisões conscientes.</h2>
+          <div id="p-ai" role="tabpanel" aria-labelledby="t-ai">
+            <form class="ai-box" id="ai-form">
+              <svg class="ico ico-spark"><use href="#i-spark"/></svg>
+                            <input id="ai-q" type="text" autocomplete="off" placeholder="Ex.: casa com piscina e 3 suítes até R$ 2 milhões no Jardim Botânico">
+              <button class="btn btn--primary" type="submit"><svg class="ico"><use href="#i-search"/></svg><span>Buscar</span></button>
+            </form>
+            <p class="ai-hint" id="ai-hint" aria-live="polite"></p>
+            <div class="suggest">
+              <span>Sugestões:</span>
+              <button class="chip chip--soft" data-q="Casas com piscina">Casas com piscina</button>
+              <button class="chip chip--soft" data-q="Apartamentos de alto padrão">Apartamentos de alto padrão</button>
+              <button class="chip chip--soft" data-q="Imóveis até R$ 1 milhão">Imóveis até R$ 1 milhão</button>
+              <button class="chip chip--soft" data-q="Condomínio fechado com 4 suítes">Condomínios fechados</button>
+              <button class="chip chip--soft" data-q="Sala comercial para alugar">Comercial para alugar</button>
+            </div>
           </div>
-          <a href="#" class="link-arrow reveal">Ver todos os conteúdos <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
 
-        <div class="posts">
-          <article class="post reveal">
-            <a href="#" class="post__link">
-              <div class="post__cover post__cover--a" aria-hidden="true"><span>Contratos</span><b>01</b></div>
-              <div class="post__body">
-                <p class="post__meta"><span>Direito Civil</span> · 5 min de leitura</p>
-                <h3 class="headline-sm">Contratos: quais cuidados considerar antes de assinar?</h3>
-                <p class="muted">Elementos essenciais de revisão contratual, prazos e garantias em negociações civis.</p>
-                <span class="post__more">Ler artigo <svg class="ico"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </article>
-          <article class="post reveal" style="--d:.1s">
-            <a href="#" class="post__link">
-              <div class="post__cover post__cover--b" aria-hidden="true"><span>Inventário</span><b>02</b></div>
-              <div class="post__body">
-                <p class="post__meta"><span>Família e Sucessões</span> · 6 min de leitura</p>
-                <h3 class="headline-sm">Entenda os principais aspectos jurídicos de um inventário.</h3>
-                <p class="muted">Etapas, documentos e modalidades — judicial e extrajudicial — explicados com clareza.</p>
-                <span class="post__more">Ler artigo <svg class="ico"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </article>
-          <article class="post reveal" style="--d:.2s">
-            <a href="#" class="post__link">
-              <div class="post__cover post__cover--c" aria-hidden="true"><span>Prevenção</span><b>03</b></div>
-              <div class="post__body">
-                <p class="post__meta"><span>Direito Empresarial</span> · 4 min de leitura</p>
-                <h3 class="headline-sm">Por que a prevenção jurídica é importante para empresas?</h3>
-                <p class="muted">Como a análise preventiva de contratos e rotinas reduz riscos na atividade empresarial.</p>
-                <span class="post__more">Ler artigo <svg class="ico"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </article>
+          <form id="p-trad" role="tabpanel" aria-labelledby="t-trad" class="trad" action="imoveis.html" hidden>
+            <label class="field"><span>Finalidade</span>
+              <select class="select" name="finalidade"><option value="venda">Comprar</option><option value="aluguel">Alugar</option></select>
+            </label>
+            <label class="field"><span>Tipo de imóvel</span>
+              <select class="select" name="tipo"><option value="">Todos os tipos</option><option>Casa em condomínio</option><option>Apartamento</option><option>Casa térrea</option><option>Comercial</option></select>
+            </label>
+            <label class="field"><span>Cidade ou bairro</span>
+              <input class="input" name="q" type="text" placeholder="Ex.: Zona Sul">
+            </label>
+            <label class="field"><span>Faixa de preço</span>
+              <select class="select" name="faixa"><option value="">Qualquer valor</option><option value="0-600000">Até R$ 600 mil</option><option value="600000-1500000">R$ 600 mil a R$ 1,5 milhão</option><option value="1500000-">Acima de R$ 1,5 milhão</option></select>
+            </label>
+            <button class="btn btn--primary" type="submit"><svg class="ico"><use href="#i-search"/></svg>Pesquisar</button>
+          </form>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="section faq" id="faq">
-      <div class="container faq__grid">
-        <div class="faq__intro">
-          <p class="eyebrow reveal">Perguntas frequentes</p>
-          <h2 class="display-lg reveal">Dúvidas comuns sobre o atendimento.</h2>
-          <div class="faq__help reveal">
-            <p>Não encontrou o que procurava?</p>
-            <a href="#" data-wa class="btn btn--wa"><svg class="ico"><use href="#i-wa"/></svg>Falar pelo WhatsApp</a>
+  <!-- TIPOS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>01</b> Categorias</p>
+          <h2 class="headline-xl reveal">Encontre seu tipo de imóvel</h2>
+        </div>
+        <a href="imoveis.html" class="link reveal">Ver catálogo completo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="types" id="types"></div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="section section--off" id="destaques">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>02</b> Curadoria</p>
+          <h2 class="headline-xl reveal">Imóveis selecionados para você</h2>
+          <p class="reveal">Uma curadoria de propriedades que unem localização, qualidade e boas oportunidades.</p>
+        </div>
+        <div class="chips reveal" role="group" aria-label="Filtrar destaques" id="feat-filter">
+          <button class="chip is-on" data-f="todos">Todos</button>
+          <button class="chip" data-f="venda">À venda</button>
+          <button class="chip" data-f="aluguel">Para alugar</button>
+          <button class="chip" data-f="alto">Alto padrão</button>
+          <button class="chip" data-f="condominio">Condomínio</button>
+        </div>
+      </div>
+      <div class="grid-cards" id="featured"></div>
+      <div style="text-align:center;margin-top:40px"><a href="imoveis.html" class="btn btn--dark">Explorar todos os imóveis <svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- REGIÕES -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>03</b> Regiões</p>
+          <h2 class="headline-xl reveal">Descubra os melhores lugares para morar</h2>
+        </div>
+        <a href="imoveis.html?view=mapa" class="link reveal"><svg class="ico"><use href="#i-map"/></svg> Explorar imóveis no mapa</a>
+      </div>
+      <div class="bento">
+        <a class="region region--big reveal" href="imoveis.html?q=Zona%2001">
+          <img src="assets/img/regiao-zona01.jpg" alt="" loading="lazy">
+          <span class="region__idx">01</span>
+          <span class="region__go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          <b>Zona 01 &amp; Parque do Ingá</b><span>Centralidade, verde e serviços a pé</span>
+        </a>
+        <a class="region reveal" href="imoveis.html?q=Zona%20Sul" style="--d:.08s">
+          <img src="assets/img/regiao-zonasul.jpg" alt="" loading="lazy">
+          <span class="region__idx">02</span>
+          <span class="region__go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          <b>Zona Sul</b><span>Condomínios e lazer completo</span>
+        </a>
+        <a class="region reveal" href="imoveis.html?q=Jardim%20Bot%C3%A2nico" style="--d:.16s">
+          <img src="assets/img/regiao-botanico.jpg" alt="" loading="lazy">
+          <span class="region__idx">03</span>
+          <span class="region__go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          <b>Jardim Botânico</b><span>Alto padrão e áreas verdes</span>
+        </a>
+        <a class="region region--wide reveal" href="imoveis.html?q=Eurogarden" style="--d:.24s">
+          <img src="assets/img/regiao-eurogarden.jpg" alt="" loading="lazy">
+          <span class="region__idx">04</span>
+          <span class="region__go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          <b>Eurogarden Maringá</b><span>Casas térreas, lotes e tranquilidade</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANÇAMENTOS -->
+  <section class="section launch-dark" id="lancamentos">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>04</b> Lançamentos</p>
+          <h2 class="headline-xl reveal">Grandes oportunidades começam antes.</h2>
+          <p class="reveal">Conheça lançamentos imobiliários, novos empreendimentos e oportunidades para investir com planejamento.</p>
+        </div>
+        <a href="#" data-wa="Olá, Rafael! Gostaria de conhecer os lançamentos disponíveis." class="btn btn--ghost-light reveal">Receber tabela de lançamentos</a>
+      </div>
+      <div class="launches" id="launches"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="container about">
+      <div class="about__media reveal">
+        <div class="about__photo"><img src="assets/img/corretor.jpg" alt="Rafael Almeida, corretor de imóveis" loading="lazy" width="1000" height="1250"></div>
+        <span class="about__creci"><svg class="ico"><use href="#i-shield"/></svg>CRECI-PR [Número do CRECI]</span>
+        <span class="about__sig" aria-hidden="true">Rafael Almeida — Corretor</span>
+      </div>
+      <div class="about__copy">
+        <p class="kicker reveal"><b>05</b> Seu especialista imobiliário</p>
+        <h2 class="headline-xl reveal">Mais do que imóveis. Conexões com o seu futuro.</h2>
+        <p class="reveal">Meu trabalho é entender o que você procura e transformar essa necessidade em uma experiência imobiliária segura, transparente e personalizada. Da primeira conversa à conclusão da negociação, você conta com acompanhamento em cada etapa.</p>
+        <div class="stats reveal">
+          <div><b>[X]+</b><span>Anos de experiência</span></div>
+          <div><b>[XX]+</b><span>Clientes atendidos</span></div>
+          <div><b>[XX]+</b><span>Imóveis negociados</span></div>
+        </div>
+        <div class="about__actions reveal">
+          <a href="#" data-wa class="btn btn--primary">Converse comigo <svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a>
+          <a href="#servicos" class="btn btn--outline">Como posso ajudar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section section--off" id="servicos">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>06</b> Atendimento</p>
+          <h2 class="headline-xl reveal">Como posso ajudar você?</h2>
+        </div>
+      </div>
+      <div class="services">
+        <a class="service reveal" href="imoveis.html?finalidade=venda">
+          <div class="service__n"><span class="service__ico"><svg class="ico"><use href="#i-key"/></svg></span><span>01</span></div>
+          <h3>Quero comprar</h3>
+          <p>Encontre uma propriedade que combine com seu momento de vida, com análise de documentação e negociação segura.</p>
+          <span class="link">Explorar imóveis <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="service reveal" href="#captacao" style="--d:.08s">
+          <div class="service__n"><span class="service__ico"><svg class="ico"><use href="#i-sign"/></svg></span><span>02</span></div>
+          <h3>Quero vender</h3>
+          <p>Apresente seu imóvel ao mercado com acompanhamento profissional e produção visual editorial.</p>
+          <span class="link">Anunciar meu imóvel <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="service reveal" href="#lancamentos" style="--d:.16s">
+          <div class="service__n"><span class="service__ico"><svg class="ico"><use href="#i-trend"/></svg></span><span>03</span></div>
+          <h3>Quero investir</h3>
+          <p>Conheça oportunidades alinhadas aos seus objetivos de patrimônio e liquidez em regiões estratégicas.</p>
+          <span class="link">Ver lançamentos <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="service service--blue reveal" href="#" data-wa="Olá, Rafael! Gostaria de uma curadoria de imóveis para o meu perfil." style="--d:.24s">
+          <div class="service__n"><span class="service__ico"><svg class="ico"><use href="#i-target"/></svg></span><span>04</span></div>
+          <h3>Encontre meu imóvel</h3>
+          <p>Descreva o que procura e receba uma curadoria personalizada com imóveis selecionados para o seu perfil.</p>
+          <span class="link">Iniciar curadoria <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPTAÇÃO -->
+  <section class="section" id="captacao">
+    <div class="container">
+      <div class="capture reveal">
+        <div class="capture__copy">
+          <p class="kicker" style="color:#98a2b3"><b style="color:#a4bcfd">07</b> Para proprietários</p>
+          <h2 class="headline-xl">Seu imóvel merece estar nas mãos certas.</h2>
+          <p>Receba acompanhamento personalizado para apresentar seu imóvel ao mercado, alcançar potenciais compradores e conduzir sua negociação.</p>
+          <div class="capture__actions">
+            <a href="#" data-wa="Olá, Rafael! Gostaria de anunciar meu imóvel." class="btn btn--primary">Quero anunciar meu imóvel</a>
+            <a href="#" data-wa="Olá, Rafael! Gostaria de solicitar uma avaliação do meu imóvel." class="btn btn--ghost-light">Solicitar avaliação</a>
           </div>
-        </div>
-
-        <div class="accordion">
-          <details class="acc reveal" name="faq" open>
-            <summary>Como funciona o atendimento inicial?<svg class="ico"><use href="#i-plus"/></svg></summary>
-            <div class="acc__body"><p>O atendimento inicial destina-se à escuta da situação apresentada e à explicação das possibilidades de atuação aplicáveis.</p></div>
-          </details>
-          <details class="acc reveal" name="faq">
-            <summary>Quais documentos devo apresentar?<svg class="ico"><use href="#i-plus"/></svg></summary>
-            <div class="acc__body"><p>Os documentos variam conforme a demanda. Após o primeiro contato, orientamos quais registros são pertinentes para a análise.</p></div>
-          </details>
-          <details class="acc reveal" name="faq">
-            <summary>O atendimento pode ser realizado online?<svg class="ico"><use href="#i-plus"/></svg></summary>
-            <div class="acc__body"><p>Sim. Realizamos atendimentos presenciais mediante agendamento e também por videoconferência.</p></div>
-          </details>
-          <details class="acc reveal" name="faq">
-            <summary>Como são definidos os honorários?<svg class="ico"><use href="#i-plus"/></svg></summary>
-            <div class="acc__body"><p>Os honorários são definidos individualmente, conforme a complexidade técnica da demanda e os parâmetros do Código de Ética e Disciplina da OAB.</p></div>
-          </details>
-          <details class="acc reveal" name="faq">
-            <summary>É possível acompanhar o andamento?<svg class="ico"><use href="#i-plus"/></svg></summary>
-            <div class="acc__body"><p>Sim. Mantemos comunicação periódica e clara sobre as movimentações relevantes.</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTATO ============ -->
-    <section class="section contato" id="contato">
-      <div class="container contato__grid">
-        <div class="contato__info">
-          <p class="eyebrow eyebrow--dark reveal">Contato</p>
-          <h2 class="display-lg reveal">Como podemos ajudar você?</h2>
-          <p class="body-lg reveal">Entre em contato pelos canais abaixo ou envie sua mensagem para agendar um atendimento.</p>
-
-          <a href="#" data-wa class="btn btn--wa btn--block reveal"><svg class="ico"><use href="#i-wa"/></svg>Falar pelo WhatsApp</a>
-
-          <ul class="channels reveal">
-            <li><svg class="ico"><use href="#i-phone"/></svg><div><span>WhatsApp / Telefone</span><p>+55 (11) 99999-0000 · (11) 3000-0000</p></div></li>
-            <li><svg class="ico"><use href="#i-mail"/></svg><div><span>E-mail</span><p><a href="mailto:contato@almeidaadvocacia.com.br">contato@almeidaadvocacia.com.br</a></p></div></li>
-            <li><svg class="ico"><use href="#i-pin"/></svg><div><span>Endereço</span><p>Av. Paulista, 1000 — Conj. 1201, São Paulo/SP</p></div></li>
-            <li><svg class="ico"><use href="#i-clock"/></svg><div><span>Horário</span><p>Segunda a sexta, das 9h às 18h</p></div></li>
+          <ul class="capture__list">
+            <li><svg class="ico"><use href="#i-check"/></svg>Avaliação com base em dados de mercado</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Fotografia e vídeo profissionais</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Visitas qualificadas e acompanhadas</li>
           </ul>
         </div>
-
-        <form class="form reveal" id="form-contato" novalidate>
-          <h3 class="headline-sm">Envie sua mensagem</h3>
-          <div class="form__row">
-            <label class="field"><span>Nome completo</span><input type="text" name="nome" autocomplete="name" required></label>
-          </div>
-          <div class="form__row form__row--2">
-            <label class="field"><span>Telefone</span><input type="tel" name="telefone" autocomplete="tel" inputmode="tel" required></label>
-            <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
-          </div>
-          <label class="field">
-            <span>Área jurídica de interesse</span>
-            <select name="area" required>
-              <option value="">Selecione uma área</option>
-              <option>Direito Civil</option>
-              <option>Direito de Família</option>
-              <option>Direito Empresarial</option>
-              <option>Direito Trabalhista</option>
-              <option>Direito Previdenciário</option>
-              <option>Direito do Consumidor</option>
-              <option>Outra / não sei informar</option>
-            </select>
-          </label>
-          <label class="field"><span>Mensagem</span><textarea name="mensagem" rows="4" required></textarea></label>
-          <label class="check">
-            <input type="checkbox" name="lgpd" required>
-            <span>Concordo com a <a href="#">Política de Privacidade</a> e com o uso dos meus dados para retorno do contato (LGPD).</span>
-          </label>
-          <p class="form__error" role="alert" hidden></p>
-          <button type="submit" class="btn btn--primary btn--block">Enviar mensagem <svg class="ico"><use href="#i-arrow"/></svg></button>
-          <p class="form__note">Ao enviar, o WhatsApp será aberto com sua mensagem já preenchida.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ RODAPÉ ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div>
-          <a href="#inicio" class="brand brand--light">ALMEIDA<span class="brand__dot">.</span></a>
-          <p class="footer__tag">Advocacia &amp; Consultoria Jurídica<br>OAB/UF [Número]</p>
-          <div class="social">
-            <a href="#" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
-            <a href="#" data-wa aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+        <div class="capture__media">
+          <img src="assets/img/ra1042-living.jpg" alt="" loading="lazy">
+          <div class="capture__steps">
+            <div><b>1</b>Avaliação de mercado</div>
+            <div><b>2</b>Produção visual editorial</div>
+            <div><b>3</b>Divulgação e negociação</div>
           </div>
         </div>
-        <nav aria-label="Navegação do rodapé">
-          <p class="footer__h">Navegação</p>
-          <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#areas">Áreas de atuação</a><a href="#artigos">Artigos</a><a href="#contato">Contato</a>
-        </nav>
-        <nav aria-label="Institucional">
-          <p class="footer__h">Institucional</p>
-          <a href="#">Política de privacidade</a><a href="#">Termos de uso</a>
-        </nav>
-        <div>
-          <p class="footer__h">Atendimento</p>
-          <p class="footer__txt">Av. Paulista, 1000 — Conj. 1201<br>São Paulo/SP<br>Seg a Sex, 9h às 18h</p>
-        </div>
-      </div>
-
-      <p class="footer__wordmark" aria-hidden="true">ALMEIDA<span>.</span></p>
-
-      <div class="footer__bottom">
-        <p>Este website possui caráter exclusivamente informativo. Cada situação deve ser analisada individualmente por profissional habilitado.</p>
-        <p>© <span data-year>2026</span> Almeida Advocacia. Todos os direitos reservados.</p>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <a href="#" data-wa class="wa-float" aria-label="Falar pelo WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+  <!-- DEPOIMENTOS -->
+  <section class="section section--off">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>08</b> Depoimentos</p>
+          <h2 class="headline-xl reveal">Experiências que constroem confiança</h2>
+        </div>
+        <span class="demo-note reveal">Conteúdo demonstrativo editável</span>
+      </div>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <p>[Espaço reservado para relato de cliente sobre transparência na negociação, visitas objetivas e suporte até a escritura.]</p>
+          <footer><span class="avatar">CM</span><div><b>Cliente Demonstrativo 01</b><span>Maringá, PR · Compra residencial</span></div></footer>
+        </figure>
+        <figure class="quote reveal" style="--d:.08s">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <p>[Espaço reservado para depoimento de proprietário sobre avaliação de mercado, fotografia profissional e venda ágil.]</p>
+          <footer><span class="avatar">AL</span><div><b>Cliente Demonstrativo 02</b><span>Maringá, PR · Venda de apartamento</span></div></footer>
+        </figure>
+        <figure class="quote reveal" style="--d:.16s">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <p>[Espaço reservado para relato de investidor sobre curadoria de lançamentos e clareza na análise documental.]</p>
+          <footer><span class="avatar">RS</span><div><b>Cliente Demonstrativo 03</b><span>Maringá, PR · Investimento em lançamento</span></div></footer>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  <script src="assets/js/main.js" defer></script>
+  <!-- ARTIGOS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__txt">
+          <p class="kicker reveal"><b>09</b> Conteúdo</p>
+          <h2 class="headline-xl reveal">Informação para melhores decisões</h2>
+        </div>
+        <a href="#" class="link reveal">Acessar todos os artigos <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="posts">
+        <a class="post reveal" href="#"><div class="post__img"><img src="assets/img/art-compra.jpg" alt="" loading="lazy"></div><div class="post__meta"><b>Guia de compra</b><span>5 min</span></div><h3>O que analisar antes de comprar um imóvel?</h3><p>Documentação, orientação solar e infraestrutura do entorno.</p></a>
+        <a class="post reveal" href="#" style="--d:.06s"><div class="post__img"><img src="assets/img/art-financiamento.jpg" alt="" loading="lazy"></div><div class="post__meta"><b>Financiamento</b><span>6 min</span></div><h3>Como funciona o financiamento imobiliário?</h3><p>Entenda sistemas SAC e Price, entrada mínima e uso do FGTS.</p></a>
+        <a class="post reveal" href="#" style="--d:.12s"><div class="post__img"><img src="assets/img/art-planta.jpg" alt="" loading="lazy"></div><div class="post__meta"><b>Estratégia</b><span>4 min</span></div><h3>Comprar na planta ou pronto para morar?</h3><p>Critérios práticos para alinhar prazo, fluxo financeiro e objetivo.</p></a>
+        <a class="post reveal" href="#" style="--d:.18s"><div class="post__img"><img src="assets/img/art-localizacao.jpg" alt="" loading="lazy"></div><div class="post__meta"><b>Mercado local</b><span>5 min</span></div><h3>Como escolher a melhor localização?</h3><p>Mobilidade, parques, serviços e perfil urbano de Maringá.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="cta-final" style="padding-top:0">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 class="headline-xl">Vamos encontrar o seu próximo endereço?</h2>
+        <p>Conte o que você procura e receba um atendimento pensado para você.</p>
+        <div class="cta__actions">
+          <a href="#" data-wa class="btn btn--light"><svg class="ico"><use href="#i-wa"/></svg>Conversar pelo WhatsApp</a>
+          <a href="imoveis.html" class="btn btn--ghost-light">Encontrar meu imóvel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--flush">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="logo"><span class="logo__mark">RA</span><span class="logo__txt"><b>Rafael Almeida</b><span>Consultoria Imobiliária</span></span></a>
+        <p class="footer__about">Especialista em imóveis residenciais, condomínios e investimentos imobiliários em Maringá e região.</p>
+        <span class="footer__creci">CRECI-PR [Número do CRECI]</span>
+      </div>
+      <div class="footer__col">
+        <h4>Navegação</h4>
+        <a href="index.html">Início</a><a href="imoveis.html?finalidade=venda">Comprar</a><a href="imoveis.html?finalidade=aluguel">Alugar</a><a href="index.html#lancamentos">Lançamentos</a><a href="index.html#sobre">Sobre mim</a>
+      </div>
+      <div class="footer__col">
+        <h4>Serviços imobiliários</h4>
+        <a href="index.html#captacao">Anuncie seu imóvel</a>
+        <a href="#" data-wa="Olá, Rafael! Gostaria de solicitar uma avaliação do meu imóvel.">Avaliação imobiliária</a>
+        <a href="#" data-wa="Olá, Rafael! Gostaria de uma curadoria de imóveis para o meu perfil.">Encontre meu imóvel</a>
+        <a href="imovel.html?cod=RA-1042#simular">Simulação de financiamento</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <p>Maringá, Paraná — Brasil</p>
+        <a href="tel:+5544999990000">(44) 99999-0000</a>
+        <a href="mailto:contato@rafaelalmeidaimoveis.com.br">contato@rafaelalmeidaimoveis.com.br</a>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+          <a href="#" data-wa aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> Rafael Almeida — Consultoria Imobiliária. Todos os direitos reservados.</p>
+      <nav aria-label="Legal"><a href="#">Política de privacidade</a><a href="#">Termos de uso</a><a href="#">Preferências de cookies</a></nav>
+    </div>
+  </div>
+</footer>
+<a href="#" data-wa class="wa-float" aria-label="Falar pelo WhatsApp"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>
