@@ -4,7 +4,7 @@
    x / y: posição do pin no mapa ilustrado (0–100)
    ========================================================= */
 window.SITE = {
-  corretor: 'Rafael Almeida',
+  corretor: 'José Luiz',
   creci: 'CRECI-PR [Número do CRECI]',
   whatsapp: '5544999990000',
   telefone: '(44) 99999-0000',

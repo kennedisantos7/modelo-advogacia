@@ -24,7 +24,7 @@
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   };
   U.wa = function (msg) {
-    return 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(msg || 'Olá, Rafael! Gostaria de falar sobre imóveis.');
+    return 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(msg || 'Olá, José Luiz! Gostaria de falar sobre imóveis.');
   };
   U.byCode = function (c) {
     return window.IMOVEIS.filter(function (i) { return i.codigo === c; })[0];

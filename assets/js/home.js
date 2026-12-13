@@ -20,7 +20,7 @@
     { n: 'Lançamentos', ico: 'crane', q: '', c: window.LANCAMENTOS.length, u: 'projetos', href: '#lancamentos' }
   ];
   var tEl = document.getElementById('types');
-  tEl.innerHTML = tipos.map(function (t, i) {
+  if (tEl) tEl.innerHTML = tipos.map(function (t, i) {
     return '<a class="type reveal" style="--d:' + (i * 0.05) + 's" href="' + (t.href || 'imoveis.html?' + t.q) + '">' +
       '<span class="type__ico">' + U.ico(t.ico) + '</span>' +
       '<span><b>' + t.n + '</b><span>' + t.c + ' ' + (t.c === 1 ? t.u.replace(/s$/, '').replace('imóvei', 'imóvel') : t.u) + '</span></span></a>';
@@ -51,7 +51,7 @@
 
   /* ---------- Lançamentos ---------- */
   document.getElementById('launches').innerHTML = window.LANCAMENTOS.map(function (l, n) {
-    var msg = 'Olá, Rafael! Gostaria de conhecer o empreendimento ' + l.nome + '.';
+    var msg = 'Olá, José Luiz! Gostaria de conhecer o empreendimento ' + l.nome + '.';
     return '<article class="launch reveal" style="--d:' + (n * 0.08) + 's">' +
       '<div class="launch__media"><img src="' + U.img(l.foto) + '" alt="" loading="lazy"><span class="tag tag--blue">' + l.status + '</span></div>' +
       '<div class="launch__body"><span class="launch__when">' + U.ico('cal') + l.entrega + '</span>' +
@@ -71,6 +71,9 @@
       });
     });
   });
+
+  /* Busca (removida da home no redesign) — só ativa se existir na página */
+  if (!document.getElementById('p-trad') || !document.getElementById('ai-form')) return;
 
   /* Busca tradicional: converte faixa em min/max */
   document.getElementById('p-trad').addEventListener('submit', function (e) {
