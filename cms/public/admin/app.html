@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101828">
+  <title>Painel do corretor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Menu do painel">
+    <div class="sidebar__head">
+      <a href="/admin" class="logo" data-link aria-label="Visão geral">
+        <span class="logo__mark">JL</span>
+        <span class="logo__txt"><b>José Luiz</b><span>Painel do corretor</span></span>
+      </a>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="nav-link" href="/admin" data-link data-nav="dashboard"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#home"></use></svg>Visão geral</a>
+      <a class="nav-link" href="/admin/imoveis" data-link data-nav="list"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#building"></use></svg>Meus imóveis</a>
+      <a class="nav-link" href="/admin/imoveis/novo" data-link data-nav="new"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#plus"></use></svg>Novo imóvel</a>
+      <a class="nav-link" href="/admin/lancamentos" data-link data-nav="launch"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#rocket"></use></svg>Lançamentos</a>
+      <span class="sidebar__label">Conta</span>
+      <a class="nav-link" href="/admin/configuracoes" data-link data-nav="settings"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#settings"></use></svg>Configurações</a>
+      <a class="nav-link" id="view-site" href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#external"></use></svg>Visualizar site</a>
+    </nav>
+    <div class="sidebar__foot">
+      <div class="user-card">
+        <span class="avatar" id="user-initials">··</span>
+        <span><b id="user-name">Carregando…</b><small id="user-email"></small></span>
+      </div>
+      <button class="nav-link" type="button" id="logout"><svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#logout"></use></svg>Sair</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn--ghost btn--icon" type="button" id="menu-toggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#menu"></use></svg>
+      </button>
+      <span class="logo"><span class="logo__mark">JL</span><span class="logo__txt"><b>Painel</b></span></span>
+    </header>
+    <main class="content" id="view" tabindex="-1" aria-live="polite"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script type="module" src="/admin/assets/js/app.js"></script>
+</body>
+</html>

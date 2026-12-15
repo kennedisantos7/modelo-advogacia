@@ -1,155 +1,244 @@
-# CMS Imobiliário — Fase 01: análise e plano técnico
+# CMS Imobiliário — Fase 01 (implementada)
 
-> **Status: NÃO IMPLEMENTADO.** Este documento traz a análise do projeto e o plano
-> técnico. O código do painel ainda não foi escrito, porque a implementação depende de
-> decisões e acessos que precisam ser autorizados pelo responsável do projeto (veja a seção 3).
-> Nenhuma parte do site público foi alterada.
+> **Status:** Fase 01 implementada no diretório [`cms/`](../cms): painel administrativo protegido,
+> cadastro de imóveis em 7 etapas, upload real de fotos, rascunhos, ciclo de vida dos anúncios e
+> configurações do corretor, tudo persistido em **PostgreSQL**.
+> A exibição no site público (Fase 02) **ainda não está ligada**: o site continua lendo
+> `assets/js/data.js`. Publicar um imóvel no painel muda o status no banco, mas ele não aparece no
+> site até a Fase 02.
 
-## 1. Análise do projeto atual
+## 1. Análise do projeto (antes da Fase 01)
 
 | Item | Situação encontrada |
 |---|---|
-| Framework | Nenhum. Site estático em HTML + CSS + JavaScript puro (`index.html`, `imoveis.html`, `imovel.html`) |
-| Build / package manager | Não existe (`package.json` ausente), portanto não há lint, type-check nem testes automatizados |
-| Hospedagem | `Dockerfile` com `nginx:alpine` que só serve arquivos estáticos (`COPY . /usr/share/nginx/html/`) |
-| Backend / API | Nenhum |
-| Banco de dados | Nenhum. Imóveis e dados do corretor ficam fixos em `assets/js/data.js` (`window.SITE`, `window.IMOVEIS`) |
-| Autenticação | Nenhuma |
-| Armazenamento de arquivos | Imagens versionadas no repositório, em `assets/img/*.jpg` |
-| Design system | `assets/css/style.css` (tokens do Modelo 05: #335EEA, #101828, #E9EDF5, #F8F9FC; Plus Jakarta Sans + Outfit) |
-| Variáveis de ambiente | Nenhuma em uso |
+| Site público | HTML + CSS + JS puro (`index.html`, `imoveis.html`, `imovel.html`), sem build |
+| Hospedagem | `Dockerfile` raiz com `nginx:alpine` servindo o repositório (Coolify) |
+| Dados | Fixos em `assets/js/data.js` (`window.SITE`, `window.IMOVEIS`) |
+| Backend / banco / login | Inexistentes |
+| Design system | `assets/css/style.css` — Modelo 05 (#335EEA, #101828, #E9EDF5, #F8F9FC; Plus Jakarta Sans + Outfit) |
 
-## 2. Arquitetura proposta (sem trocar a stack pública)
+## 2. Arquitetura implementada
 
-Manter o site estático no nginx e adicionar:
+O site público **não foi alterado**. O CMS é um **serviço separado**, no mesmo repositório:
 
-- **Supabase** (PostgreSQL + Auth + Storage + RLS) como backend.
-- **Painel `/admin/`** em HTML/JS no mesmo padrão do site, usando o `supabase-js` (somente
-  com a *anon key*, que é pública; a proteção real fica nas políticas RLS).
-- **Edge Functions do Supabase** para as operações sensíveis: upload validado (tipo, *magic bytes*,
-  tamanho, remoção de EXIF/GPS, otimização), transições de status, duplicação, exclusão definitiva
-  e rate limiting. A `service_role key` existe **só** nas Edge Functions, nunca no frontend.
-- Rotas: `/admin/login.html`, `/admin/recuperar-senha.html`, `/admin/index.html` (visão geral),
-  `/admin/imoveis.html`, `/admin/imovel-form.html?id=` (novo/editar, wizard de 7 etapas),
-  `/admin/configuracoes.html`.
+```
+modelocorretor/
+├── index.html, imoveis.html, imovel.html, assets/   ← site público (nginx, inalterado)
+├── Dockerfile                                        ← deploy do site (inalterado)
+└── cms/                                              ← NOVO: painel + API
+    ├── Dockerfile               imagem Node 22 (Coolify: Base Directory = /cms)
+    ├── migrations/001_init.sql  schema versionado (não destrutivo)
+    ├── src/                     backend TypeScript (Express 5)
+    │   ├── server.ts            inicialização (aplica migrations ao subir)
+    │   ├── app.ts               rotas, CSP/helmet, proteção das páginas /admin
+    │   ├── config.ts            leitura e validação das variáveis de ambiente
+    │   ├── db.ts                acesso ao Postgres (pg), sempre com parâmetros ($1…)
+    │   ├── migrate.ts           executor de migrations (tabela schema_migrations)
+    │   ├── security/            scrypt, sessões, CSRF, origem, rate limiting
+    │   ├── validation/          schemas zod + sanitização de texto/URLs
+    │   ├── services/            regras de negócio (imóveis, ciclo de vida, storage de imagens)
+    │   ├── routes/              auth, imóveis/mídias, configurações, entrega de mídia
+    │   └── scripts/             migrate e create-admin (CLI)
+    ├── public/admin/            painel (HTML/CSS/JS sem build, mesma identidade do site)
+    └── test/                    testes de integração (PostgreSQL real em WASM via PGlite)
+```
 
-### 2.1 Modelagem (resumo)
+**Por que um serviço Node separado e não Supabase:** o pedido define Postgres na VPS Coolify. O
+site é estático e o deploy dele não pôde ser alterado; um serviço próprio mantém o site intacto e
+concentra autenticação, autorização e validação no backend.
 
-Tabelas conforme a especificação: `profiles`, `properties`, `property_locations`,
-`property_media`, `amenities`, `property_amenities`, `property_videos`, `site_settings`,
-`property_activity_logs`.
+**Tecnologias:** Node.js 22, TypeScript, Express 5, `pg`, `zod` (validação), `sharp` (imagens),
+`multer` (upload em memória), `helmet` (cabeçalhos/CSP), `nodemailer` (recuperação de senha).
+Senhas com `scrypt` nativo do Node (sem dependências nativas).
 
-Pontos-chave:
+## 3. Banco de dados
 
-- `id uuid default gen_random_uuid()`; valores monetários em `numeric(12,2)`.
-- `unique (reference_code)`, `unique (slug)`.
-- Enums/checks: `publication_status in ('draft','published','unpublished','archived')`,
-  `availability_status in ('available','reserved','sold','rented')`,
-  `purpose in ('sale','rent','sale_rent')`.
-- Coluna `version int` em `properties` para controle de concorrência otimista
-  (update só é aplicado com `where id = ? and version = ?`).
-- Índices: `(publication_status, availability_status)`, `property_locations(city, neighborhood)`,
-  `properties(property_type, purpose)`, `properties(is_featured)`, busca textual em `title`.
-- `profiles.role` alterável apenas pela `service_role` (trigger que bloqueia mudança pelo próprio usuário).
+Migration: `cms/migrations/001_init.sql` — só `CREATE … IF NOT EXISTS` e
+`INSERT … ON CONFLICT DO NOTHING`. Nenhum dado é apagado. As migrations rodam sozinhas quando o
+serviço sobe (ou com `npm run migrate`), cada uma uma única vez, dentro de transação.
 
-### 2.2 Segurança
+| Tabela | Conteúdo |
+|---|---|
+| `profiles` | Usuários do painel (`role`: `admin` ou `broker`), e-mail único sem diferenciar maiúsculas |
+| `auth_credentials` | Hash da senha (separado do perfil) |
+| `auth_sessions` | Sessões (id = SHA-256 do token do cookie; o token nunca é gravado), token CSRF, expiração |
+| `password_reset_tokens` | Hash do token de recuperação, uso único, expira em 60 min |
+| `properties` | Todos os campos pedidos + `version` (concorrência otimista) + `creation_key` (idempotência) |
+| `property_locations` | 1:1 com o imóvel; CEP (8 dígitos), UF, cidade, bairro, endereço, lat/long |
+| `property_media` | Fotos/plantas: caminho no storage, miniatura, ordem, capa (no máx. 1 por imóvel), dimensões |
+| `amenities` / `property_amenities` | 19 características padrão + personalizadas (`is_custom`) |
+| `property_videos` | YouTube, Vimeo e tour virtual (1 de cada por imóvel, só URL https) |
+| `site_settings` | Linha única com dados do corretor (inicializada com os dados atuais de `data.js`) |
+| `property_activity_logs` | Histórico (usuário, ação, detalhes JSON); preservado após exclusão |
+| `schema_migrations` | Controle das migrations aplicadas |
 
-- Cadastro público desativado no Supabase Auth (*Disable signups*).
-- RLS ligado em todas as tabelas: leitura pública apenas de imóveis `published` + `available/reserved`
-  (Fase 02); escrita somente para `profiles.role = 'admin'`.
-- Bucket `property-media` privado para rascunhos; mídias publicadas servidas por URL assinada ou
-  cópia em bucket público após a publicação.
-- Endereço completo só retornado publicamente se `show_full_address = true` (view pública dedicada).
-- Vídeos aceitos apenas como URL validada de YouTube/Vimeo (sem HTML/iframe livre).
+Destaques: UUIDs (`gen_random_uuid()`), valores em `numeric(14,2)`, áreas em `numeric(12,2)`,
+`CHECK` para todos os enums/status/limites, FKs com `ON DELETE CASCADE` (dados do imóvel) ou
+`SET NULL` (autor/histórico), índices para busca/filtros/ordenação, `UNIQUE` em
+`reference_code`, `slug`, e-mail e capa por imóvel, `updated_at` automático por trigger.
 
-### 2.3 Primeiro administrador (quando o Supabase existir)
+## 4. Segurança
 
-1. Criar o usuário em *Authentication → Users → Add user* no painel do Supabase.
-2. No SQL Editor: `update profiles set role = 'admin' where email = '<email do corretor>';`
-3. Nunca criar administrador pelo frontend.
+| Requisito | Implementação |
+|---|---|
+| Sem cadastro público | Não existe rota de cadastro; usuários só via CLI `create-admin` |
+| Sessão segura | Cookie `cms_sid` `HttpOnly`, `SameSite=Strict`, `Secure` em produção, expira em 12 h (configurável); logout apaga a sessão no banco |
+| Rotas protegidas | Páginas `/admin/*` só são entregues com sessão válida (redirecionam ao login); toda a API `/api/admin/*` exige sessão |
+| Autorização no backend | `admin` acessa tudo; `broker` só os próprios imóveis (filtro por `owner_id` em todas as consultas). Configurações do site só para `admin` |
+| Privilégios | Nenhuma rota altera `role`, e-mail de login ou status do usuário; schemas `strict` rejeitam campos extras (ex.: `owner_id`, `role`) |
+| CSRF | Token por sessão no cabeçalho `X-CSRF-Token` + verificação de `Origin`/`Sec-Fetch-Site` + `SameSite=Strict` |
+| Rate limiting | Login (5 tentativas/15 min por e-mail; 20 falhas/15 min por IP), recuperação (3/h), redefinição, uploads (150/10 min) e escrita geral (400/5 min) |
+| SQL Injection | Somente consultas parametrizadas; ordenação via lista fechada; `LIKE` com escape |
+| XSS | Texto puro (tags removidas na entrada), escape em toda renderização no painel, CSP sem `unsafe-inline` |
+| Uploads | Tipo checado por *magic bytes* + decodificação com sharp (JPEG/PNG/WebP), limite de tamanho, de pixels (anti "decompression bomb") e de quantidade; reencode em WebP **sem metadados** (EXIF/GPS removidos); nomes aleatórios; caminho protegido contra *path traversal* |
+| Mídias privadas | `/media/:id/...` só é público se o imóvel estiver `published`; rascunhos exigem sessão com acesso ao imóvel |
+| Senhas | scrypt (N=2¹⁵), mínimo 10 caracteres com letras e números; resposta idêntica para e-mail inexistente (sem enumeração) |
+| Erros | Tratamento centralizado; nunca expõe stack trace ou SQL ao cliente |
+| LGPD | Endereço completo privado por padrão (`show_full_address = false`); credenciais separadas do perfil; tokens só como hash; IP/navegador da sessão apagados ao expirar |
 
-## 3. O que bloqueia a implementação (pendências do responsável)
+> **RLS:** não se aplica — não há Supabase nem acesso direto do navegador ao banco. O banco só é
+> acessado pelo backend, e o controle de acesso fica nas consultas do serviço. Recomenda-se um
+> usuário Postgres exclusivo para o CMS, dono apenas do seu banco.
 
-1. **Criar o projeto Supabase** e fornecer a URL e a *anon key* (a *service_role* fica só no
-   Supabase, nunca no repositório).
-2. **Autorizar** a criação de migrations SQL e de Edge Functions no repositório
-   (pasta `supabase/`), e a inclusão do `supabase-js` (CDN ou `package.json`) — são uma nova
-   dependência e uma mudança de infraestrutura.
-3. **Autorizar** um ajuste no deploy: hoje o `Dockerfile` copia o repositório inteiro para o nginx,
-   então pastas como `supabase/` e `docs/` ficariam acessíveis publicamente. É preciso restringir o
-   que vai para a imagem (por exemplo, via `.dockerignore`).
-4. Disponibilizar um ambiente com terminal para rodar migrations, testes e o build.
+## 5. Variáveis de ambiente
 
-## 4. Contrato de dados para a Fase 02 (site público)
+Ver [`cms/.env.example`](../cms/.env.example). Obrigatórias em produção: `DATABASE_URL`, `APP_URL`.
+Recomendadas: `PUBLIC_SITE_URL`, `UPLOAD_DIR` (volume persistente), `SMTP_*` (recuperação de senha).
 
-O site público hoje lê `window.IMOVEIS` de `assets/js/data.js`. Na Fase 02, um serviço
-`assets/js/api.js` deve buscar no Supabase e devolver **o mesmo formato**, para que
-`home.js`, `catalogo.js` e `imovel.js` continuem funcionando sem redesign:
+## 6. Ativação no Coolify (pendente — requer acesso ao painel da VPS)
+
+1. **Banco:** criar um recurso PostgreSQL (15+ recomendado) e copiar a *Internal URL*.
+2. **Serviço CMS:** novo recurso → este repositório → *Build Pack: Dockerfile*,
+   **Base Directory `/cms`**, porta **3000**, domínio (ex.: `admin.seudominio.com.br`) com HTTPS.
+3. **Volume persistente:** montar em `/data/uploads` (sem ele, as fotos se perdem a cada deploy).
+4. **Variáveis:** `DATABASE_URL`, `APP_URL` (= domínio do passo 2), `PUBLIC_SITE_URL`, `SMTP_*`.
+5. **Deploy.** As migrations são aplicadas automaticamente na subida (veja os logs: `[migrate] aplicada: 001_init`).
+6. **Primeiro administrador** (no *Terminal* do container no Coolify):
+   ```sh
+   node dist/scripts/create-admin.js --email corretor@exemplo.com --name "José Luiz"
+   ```
+   A senha é digitada no terminal (oculta) — nunca vai para argumentos, código ou repositório.
+   Alternativa não interativa: `ADMIN_PASSWORD='…' node dist/scripts/create-admin.js …` (só para esse comando).
+   Para redefinir: acrescente `--reset-password`. Para um corretor sem acesso às configurações: `--role broker`.
+7. Acessar `https://admin.seudominio.com.br/admin`.
+
+> O `Dockerfile` raiz (site) copia o repositório inteiro para o nginx, então o código-fonte em
+> `cms/` e `docs/` fica baixável no domínio do site (não há segredos nele). Recomenda-se, quando o
+> responsável autorizar mudança no deploy do site, adicionar um `.dockerignore` na raiz excluindo
+> `cms/`, `docs/` e `*.zip`. Não foi alterado nesta fase por regra do projeto.
+
+## 7. Como usar o painel
+
+| Rota | Função |
+|---|---|
+| `/admin/login` | Login (e-mail, senha com "mostrar senha", erros, carregamento) |
+| `/admin/recuperar-senha` / `/admin/redefinir-senha` | Recuperação por e-mail (link de 60 min, uso único, encerra sessões) |
+| `/admin` | Visão geral: 8 indicadores reais do banco + atividades recentes |
+| `/admin/imoveis` | Tabela ou cards, busca, filtros (nome, código, cidade, bairro, tipo, finalidade, faixa de preço, status, destaque), ordenação e paginação no servidor |
+| `/admin/lancamentos` | Mesma listagem filtrada por "Lançamento" |
+| `/admin/imoveis/novo` | Cadastro em 7 etapas |
+| `/admin/imoveis/:id/editar` | Edição |
+| `/admin/imoveis/:id/visualizar` | Pré-visualização interna |
+| `/admin/configuracoes` | Dados do corretor (nome, CRECI, foto, e-mail, WhatsApp, Instagram, cidade, UF, atendimento) e perfil |
+
+**Ações por imóvel:** visualizar, editar, duplicar (com fotos, vira rascunho), destacar/remover
+destaque, publicar/despublicar, marcar disponível/reservado/vendido/alugado, arquivar/restaurar e
+excluir definitivamente (exige digitar o código do imóvel).
+
+**Formulário:** indicador de progresso, navegação livre entre etapas, validação local e no
+servidor (erros levam à etapa certa), "Salvar rascunho" a qualquer momento (só o título é
+obrigatório), código e slug gerados automaticamente, CEP via ViaCEP com edição manual, campos
+adaptados ao tipo (terreno/chácara/fazenda sem quartos; comerciais sem quartos/suítes), máscara
+monetária brasileira, sugestões de SEO, aviso de alterações não salvas, cópia de segurança local
+(sessionStorage) para não perder dados em queda de conexão ou sessão expirada, envio idempotente
+(sem duplicar por duplo clique) e detecção de edição simultânea (versão) sem sobrescrever.
+
+**Fotos:** upload múltiplo, arrastar e soltar, galeria e câmera do celular, barra de progresso,
+pré-visualização, reordenação (arrastar ou setas no celular), capa, texto alternativo,
+substituição, remoção, reenvio em caso de falha, e upload de planta do imóvel.
+
+## 8. Ciclo de vida (validado no backend)
+
+- **Publicação:** `draft → published`, `unpublished → published` (republicar), `published → unpublished`,
+  qualquer → `archived`, `archived → draft` (restaurar). Publicar exige: tipo, finalidade, descrições
+  (20/80 caracteres), cidade/UF/bairro, área, preço conforme finalidade (ou "sob consulta") e ao menos
+  uma foto. Um imóvel publicado não pode ser editado para ficar incompleto nem perder a última foto.
+- **Comercial:** `available`, `reserved`, `sold` (só venda), `rented` (só locação); não altera arquivados.
+- Arquivar remove destaque e "página inicial". Cada operação gera registro em `property_activity_logs`.
+
+## 9. Testes executados
+
+`cd cms && npm test` — 32 testes de integração com **PostgreSQL real** compilado em WASM (PGlite) executando
+a mesma migration de produção. Todos passando nesta entrega. Cobrem: login/logout, mensagens
+genéricas, cookie seguro, rate limiting, recuperação de senha (token de uso único, sessões
+encerradas), proteção das páginas e da API, CSRF e origem, bloqueio de troca de papel, permissões
+admin × broker, rascunho incompleto, validação e sanitização (XSS), unicidade de código e
+idempotência, persistência completa, vídeos inválidos, upload real com remoção de GPS, bloqueio de
+arquivos falsos/SVG/GIF/minúsculos, reordenação, capa, texto alternativo, substituição,
+privacidade de mídia de rascunho, concorrência (409), transições de status, dashboard, duplicação,
+filtros/paginação/injeção SQL, exclusão com confirmação e configurações.
+
+Também executados: `npm run build`, `npm run typecheck` (código e testes) e `npm run lint`
+(TypeScript + JS do painel) — sem erros.
+
+**Não executado:** teste manual no navegador (desktop/tablet/celular) e teste contra o Postgres
+da VPS — este ambiente não tem navegador nem acesso ao Coolify. O layout foi construído
+mobile-first (sidebar recolhível, formulários em coluna única, upload pela câmera), mas precisa
+ser conferido manualmente após o deploy.
+
+## 10. Limitações conhecidas
+
+- Rate limiting em memória: correto para **uma instância**. Com várias réplicas, mover para Redis/Postgres.
+- Sem SMTP configurado, a recuperação de senha não envia e-mail em produção (o administrador pode
+  usar `create-admin --reset-password`).
+- Imagens ficam em disco (volume). Backup do volume `/data/uploads` deve ser configurado no Coolify
+  junto com o backup do Postgres.
+- Reordenação por arrastar usa HTML5 drag-and-drop (desktop); no celular usa os botões de seta.
+- "Visualizar site" abre `PUBLIC_SITE_URL`; anúncios publicados ainda não aparecem lá (Fase 02).
+
+## 11. Contratos para a Fase 02 (o que falta para integrar ao site público)
+
+**Ainda falta:**
+1. Criar endpoints públicos somente leitura no CMS (ex.: `GET /api/public/properties`,
+   `GET /api/public/properties/:slug`, `GET /api/public/settings`) com CORS liberado apenas para o
+   domínio do site.
+2. Criar `assets/js/api.js` no site e trocar a origem de `home.js`, `catalogo.js` e `imovel.js`
+   (hoje `window.IMOVEIS`), mantendo o layout.
+3. Decidir o tratamento dos campos `x`/`y` do mapa ilustrado (não existem no banco; derivar de
+   latitude/longitude ou adicionar coluna em nova migration).
+4. Migrar os imóveis atuais de `data.js` para o banco (script de importação) — opcional.
+
+**Regras de exposição pública (já garantidas pelo modelo):**
+- Somente `publication_status = 'published'`. Catálogo de disponíveis: `availability_status IN ('available','reserved')`
+  (vendidos/alugados fora por padrão). Índice `properties_public_catalog_idx` já criado.
+- Endereço: se `show_full_address = false`, expor só bairro/cidade/UF (nunca rua, número,
+  complemento, CEP nem coordenadas exatas).
+- Preço: se `show_price = false` ou `price_on_request = true`, não expor valores.
+- Mídias: `GET /media/{id}/full` e `/media/{id}/thumb` já são públicas para imóveis publicados
+  (WebP, cache de 1 dia); ordem por `sort_order`, capa em `is_cover`, `media_type = 'photo'` para galeria.
+- Vídeos: URLs normalizadas (`https://www.youtube.com/watch?v=ID`, `https://vimeo.com/ID`) — gerar o
+  embed no site a partir do ID, nunca inserir HTML do banco.
+- Contato: `site_settings` (`whatsapp_number` só dígitos com DDI; foto em `GET /media/broker-photo`).
 
 | Campo atual (`data.js`) | Origem no banco |
 |---|---|
 | `codigo` | `properties.reference_code` |
 | `titulo` | `properties.title` |
 | `tipo` / `etiqueta` | `properties.property_type` |
-| `finalidade` (`venda`/`aluguel`) | `properties.purpose` |
+| `finalidade` (`venda`/`aluguel`) | `properties.purpose` (`sale`/`rent`/`sale_rent`) |
 | `bairro` | `property_locations.neighborhood` |
-| `area`, `quartos`, `suites`, `banheiros`, `vagas` | `built_area`/`private_area`, `bedrooms`, `suites`, `bathrooms`, `parking_spaces` |
+| `area`, `quartos`, `suites`, `banheiros`, `vagas` | `built_area`/`private_area`/`total_area`, `bedrooms`, `suites`, `bathrooms`, `parking_spaces` |
 | `preco`, `condominio`, `iptu` | `sale_price`/`rental_price`, `condominium_fee`, `property_tax` |
-| `piscina`, `gourmet`, `academia`, `elevador`, `mobiliado` | `property_amenities` |
+| `piscina`, `gourmet`, `academia`, `elevador`, `mobiliado` | `property_amenities` (slugs `piscina`, `area-gourmet`, `academia`, `elevador`, `mobiliado`) |
 | `financiamento` | `accepts_financing` |
 | `lancamento` | `is_launch` |
-| `fotos` | `property_media` ordenado por `sort_order` (capa = `is_cover`) |
-| `descricao` | `description` (dividido em parágrafos) |
+| `fotos` | `property_media` (URLs `/media/{id}/full`) |
+| `descricao` | `description` (parágrafos separados por linha em branco) |
 | `window.SITE` | `site_settings` |
 
-Os campos `x`/`y` (pin do mapa ilustrado) não existem na modelagem; precisam ser adicionados ou
-derivados de latitude/longitude na Fase 02.
+## 12. Arquivos
 
-## 5. Fase 02 — análise (dez/2026)
-
-> **Status: integração NÃO IMPLEMENTADA.** A Fase 02 (site público lendo do banco, publicação
-> automática, pré-visualização, sitemap dinâmico, URLs assinadas etc.) depende do backend da
-> Fase 01, que **não existe** no repositório.
-
-Verificação feita no código, não só na documentação:
-
-| Item exigido | Situação real |
-|---|---|
-| Banco de dados / migrations | Inexistente (sem pasta `supabase/`, sem SQL) |
-| Autenticação / painel `/admin/` | Inexistente |
-| Storage de fotos | Imagens fixas em `assets/img/` |
-| Serviço de acesso aos imóveis | Apenas `window.IMOVEIS` em `assets/js/data.js` |
-| Build, lint, testes | Não existem (`package.json` ausente) |
-
-Os bloqueios da seção 3 continuam valendo. Além disso, as regras desta tarefa proíbem adicionar
-dependências, criar migrations/banco e alterar Docker/deploy. Por isso **nenhuma publicação
-dinâmica foi simulada**: o site continua sendo atualizado editando `assets/js/data.js` e
-publicando de novo.
-
-### 5.1 O que foi ajustado no site público (sem depender de backend)
-
-- `assets/js/imovel.js`: código inexistente em `imovel.html?cod=` passa a mostrar
-  "Imóvel não encontrado" (com `noindex`) em vez de exibir outro imóvel no lugar.
-- `assets/js/imovel.js`: mensagem de WhatsApp do anúncio no formato
-  "Olá! Encontrei este imóvel no seu site…", com Imóvel, Código, Valor (omitido se não houver
-  preço) e Link; a mesma base é usada no agendamento de visita e no simulador.
-- `assets/js/imovel.js`: botão Compartilhar mostra o link para copiar quando o navegador não tem
-  compartilhamento nativo nem acesso à área de transferência.
-
-### 5.2 Para liberar a Fase 02
-
-1. Concluir os itens 1–4 da seção 3 (projeto Supabase, autorização de migrations/Edge Functions
-   e do `supabase-js`, ajuste do `Dockerfile`/`.dockerignore`, ambiente com terminal).
-2. Implementar a Fase 01 (tabelas, RLS, painel, upload).
-3. Criar `assets/js/api.js` seguindo o contrato da seção 4 e trocar a origem de dados de
-   `home.js`, `catalogo.js` e `imovel.js`.
-4. Só então escrever `docs/GUIA-DO-CORRETOR.md` e `docs/DEPLOYMENT.md` (hoje descreveriam um
-   painel que não existe).
-
-### 5.3 Pontos observados para decisão do responsável
-
-- A marca exibida no site (logo, títulos, rodapé, cartão do corretor em `imovel.html` e mensagens
-  `data-wa` "Olá, Rafael!") é "Rafael Almeida", mas `window.SITE.corretor` é "José Luiz". Não foi
-  alterado, por envolver identidade visual.
-- O `Dockerfile` copia o repositório inteiro, então `docs/` e os `.zip` da raiz ficam acessíveis
-  publicamente no nginx.
+**Criados:** todo o diretório `cms/` (backend, migrations, painel, testes, Dockerfile, `.env.example`),
+`README.md` (raiz).
+**Modificados:** `docs/CMS-IMPLEMENTATION.md` (este documento).
+**Não modificados:** site público (`*.html`, `assets/`), `Dockerfile` raiz, `.github/`, `.claude/`.

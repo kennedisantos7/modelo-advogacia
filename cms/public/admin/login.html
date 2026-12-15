@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101828">
+  <title>Entrar — Painel do corretor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+<main class="auth" data-page="login">
+  <section class="auth__panel">
+    <div class="auth__box">
+      <span class="logo" aria-label="José Luiz — Consultoria Imobiliária">
+        <span class="logo__mark">JL</span>
+        <span class="logo__txt"><b>José Luiz</b><span>Consultoria Imobiliária</span></span>
+      </span>
+      <div>
+        <h1 class="auth__title">Acesse seu painel</h1>
+        <p class="muted">Gerencie seus imóveis, fotos e anúncios.</p>
+      </div>
+
+      <div id="form-alert" class="alert alert--error" role="alert" hidden></div>
+
+      <form id="login-form" class="grid" novalidate>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" inputmode="email" required maxlength="254">
+          <span class="field__error" data-error-for="email" hidden></span>
+        </div>
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="input-group">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+            <button type="button" class="input-group__btn" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="ico" aria-hidden="true"><use href="/admin/assets/icons.svg#eye"></use></svg>
+            </button>
+          </div>
+          <span class="field__error" data-error-for="password" hidden></span>
+        </div>
+        <div class="auth__links">
+          <span></span>
+          <a href="/admin/recuperar-senha">Esqueci minha senha</a>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" id="submit">Entrar</button>
+      </form>
+      <p class="auth__foot">Acesso restrito. Não há cadastro público de usuários.</p>
+    </div>
+  </section>
+  <aside class="auth__aside" aria-hidden="true">
+    <span class="eyebrow">Painel do corretor</span>
+    <h2>Seus imóveis, sempre atualizados.</h2>
+    <p>Cadastre, edite e publique anúncios com fotos, valores e localização — sem precisar de programação.</p>
+  </aside>
+</main>
+<script type="module" src="/admin/assets/js/auth-pages.js"></script>
+</body>
+</html>

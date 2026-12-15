@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101828">
+  <title>Recuperar senha — Painel do corretor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+<main class="auth" data-page="forgot">
+  <section class="auth__panel">
+    <div class="auth__box">
+      <span class="logo" aria-label="José Luiz — Consultoria Imobiliária">
+        <span class="logo__mark">JL</span>
+        <span class="logo__txt"><b>José Luiz</b><span>Consultoria Imobiliária</span></span>
+      </span>
+      <div>
+        <h1 class="auth__title">Recuperar senha</h1>
+        <p class="muted">Informe o e-mail de acesso. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha.</p>
+      </div>
+      <div id="form-alert" class="alert" role="status" hidden></div>
+      <form id="forgot-form" class="grid" novalidate>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" inputmode="email" required maxlength="254">
+          <span class="field__error" data-error-for="email" hidden></span>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" id="submit">Enviar link de recuperação</button>
+      </form>
+      <div class="auth__links"><a href="/admin/login">← Voltar para o login</a></div>
+    </div>
+  </section>
+  <aside class="auth__aside" aria-hidden="true">
+    <span class="eyebrow">Segurança</span>
+    <h2>O link de recuperação vale por 60 minutos.</h2>
+    <p>Por segurança, ao redefinir a senha todas as sessões abertas são encerradas.</p>
+  </aside>
+</main>
+<script type="module" src="/admin/assets/js/auth-pages.js"></script>
+</body>
+</html>
