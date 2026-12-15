@@ -6,9 +6,9 @@
 window.SITE = {
   corretor: 'José Luiz',
   creci: 'CRECI-PR [Número do CRECI]',
-  whatsapp: '5544999990000',
-  telefone: '(44) 99999-0000',
-  email: 'contato@rafaelalmeidaimoveis.com.br',
+  whatsapp: '5544991794422',
+  telefone: '(44) 99179-4422',
+  email: 'jlesperanca@msn.com',
   cidade: 'Maringá, Paraná — Brasil'
 };
 
