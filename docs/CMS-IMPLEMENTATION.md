@@ -104,3 +104,52 @@ O site público hoje lê `window.IMOVEIS` de `assets/js/data.js`. Na Fase 02, um
 
 Os campos `x`/`y` (pin do mapa ilustrado) não existem na modelagem; precisam ser adicionados ou
 derivados de latitude/longitude na Fase 02.
+
+## 5. Fase 02 — análise (dez/2026)
+
+> **Status: integração NÃO IMPLEMENTADA.** A Fase 02 (site público lendo do banco, publicação
+> automática, pré-visualização, sitemap dinâmico, URLs assinadas etc.) depende do backend da
+> Fase 01, que **não existe** no repositório.
+
+Verificação feita no código, não só na documentação:
+
+| Item exigido | Situação real |
+|---|---|
+| Banco de dados / migrations | Inexistente (sem pasta `supabase/`, sem SQL) |
+| Autenticação / painel `/admin/` | Inexistente |
+| Storage de fotos | Imagens fixas em `assets/img/` |
+| Serviço de acesso aos imóveis | Apenas `window.IMOVEIS` em `assets/js/data.js` |
+| Build, lint, testes | Não existem (`package.json` ausente) |
+
+Os bloqueios da seção 3 continuam valendo. Além disso, as regras desta tarefa proíbem adicionar
+dependências, criar migrations/banco e alterar Docker/deploy. Por isso **nenhuma publicação
+dinâmica foi simulada**: o site continua sendo atualizado editando `assets/js/data.js` e
+publicando de novo.
+
+### 5.1 O que foi ajustado no site público (sem depender de backend)
+
+- `assets/js/imovel.js`: código inexistente em `imovel.html?cod=` passa a mostrar
+  "Imóvel não encontrado" (com `noindex`) em vez de exibir outro imóvel no lugar.
+- `assets/js/imovel.js`: mensagem de WhatsApp do anúncio no formato
+  "Olá! Encontrei este imóvel no seu site…", com Imóvel, Código, Valor (omitido se não houver
+  preço) e Link; a mesma base é usada no agendamento de visita e no simulador.
+- `assets/js/imovel.js`: botão Compartilhar mostra o link para copiar quando o navegador não tem
+  compartilhamento nativo nem acesso à área de transferência.
+
+### 5.2 Para liberar a Fase 02
+
+1. Concluir os itens 1–4 da seção 3 (projeto Supabase, autorização de migrations/Edge Functions
+   e do `supabase-js`, ajuste do `Dockerfile`/`.dockerignore`, ambiente com terminal).
+2. Implementar a Fase 01 (tabelas, RLS, painel, upload).
+3. Criar `assets/js/api.js` seguindo o contrato da seção 4 e trocar a origem de dados de
+   `home.js`, `catalogo.js` e `imovel.js`.
+4. Só então escrever `docs/GUIA-DO-CORRETOR.md` e `docs/DEPLOYMENT.md` (hoje descreveriam um
+   painel que não existe).
+
+### 5.3 Pontos observados para decisão do responsável
+
+- A marca exibida no site (logo, títulos, rodapé, cartão do corretor em `imovel.html` e mensagens
+  `data-wa` "Olá, Rafael!") é "Rafael Almeida", mas `window.SITE.corretor` é "José Luiz". Não foi
+  alterado, por envolver identidade visual.
+- O `Dockerfile` copia o repositório inteiro, então `docs/` e os `.zip` da raiz ficam acessíveis
+  publicamente no nginx.

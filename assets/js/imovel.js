@@ -4,7 +4,27 @@
   var IM = window.IMOVEIS, U = window.U;
   var $ = function (id) { return document.getElementById(id); };
   var cod = new URLSearchParams(location.search).get('cod');
-  var im = U.byCode(cod) || IM[0];
+  var im = U.byCode(cod);
+
+  /* Imóvel inexistente ou removido: não exibe outro anúncio no lugar */
+  if (!im) {
+    document.title = 'Imóvel não encontrado | Rafael Almeida Imóveis';
+    var noIdx = document.createElement('meta');
+    noIdx.name = 'robots'; noIdx.content = 'noindex';
+    document.head.appendChild(noIdx);
+    var mb = $('m-bar'); if (mb) mb.hidden = true;
+    $('prop-root').innerHTML =
+      '<section class="section" style="text-align:center">' +
+        '<h1 class="headline-lg">Imóvel não encontrado</h1>' +
+        '<p style="margin:12px auto 24px;max-width:520px">Este anúncio não está mais disponível ou o endereço está incorreto. Confira outros imóveis no catálogo ou fale conosco pelo WhatsApp.</p>' +
+        '<p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
+          '<a class="btn btn--primary" href="imoveis.html">Ver catálogo</a>' +
+          '<a class="btn btn--wa" target="_blank" rel="noopener" href="' + U.wa('Olá! Procurei um imóvel no seu site' + (cod ? ' (Cód. ' + cod + ')' : '') + ' e não encontrei. Pode me ajudar?') + '">' + U.ico('wa') + 'Falar pelo WhatsApp</a>' +
+        '</p>' +
+      '</section>';
+    return;
+  }
+
   var aluguel = im.finalidade === 'aluguel';
   var url = location.origin + location.pathname + '?cod=' + im.codigo;
 
@@ -22,8 +42,8 @@
       '<img src="' + U.img(f) + '" alt="' + (i === 0 ? U.esc(im.titulo) : '') + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
   }).join('') +
     '<div class="gallery__bar"><div class="left">' +
-      '<a class="gbtn" target="_blank" rel="noopener" href="' + U.wa('Olá, Rafael! Gostaria de receber o vídeo do imóvel ' + im.codigo + '.') + '">' + U.ico('video') + 'Vídeo</a>' +
-      '<a class="gbtn" target="_blank" rel="noopener" href="' + U.wa('Olá, Rafael! Gostaria de agendar um tour virtual do imóvel ' + im.codigo + '.') + '">' + U.ico('cube') + 'Tour virtual</a>' +
+      '<a class="gbtn" target="_blank" rel="noopener" href="' + U.wa('Olá! Gostaria de receber o vídeo do imóvel ' + im.titulo + ' (Cód. ' + im.codigo + ').\n' + url) + '">' + U.ico('video') + 'Vídeo</a>' +
+      '<a class="gbtn" target="_blank" rel="noopener" href="' + U.wa('Olá! Gostaria de agendar um tour virtual do imóvel ' + im.titulo + ' (Cód. ' + im.codigo + ').\n' + url) + '">' + U.ico('cube') + 'Tour virtual</a>' +
     '</div><button class="gbtn" type="button" data-i="0">' + U.ico('image') + 'Ver todas as fotos (' + fotos.length + ')</button></div>';
   /* Preenche grade de 5 quando houver menos fotos */
   if (shown.length < 5 && window.innerWidth >= 768) {
@@ -59,8 +79,12 @@
   $('b-label').textContent = label; $('m-label').textContent = label;
   $('b-price').textContent = U.preco(im); $('m-price').textContent = U.preco(im);
   $('b-fees').innerHTML = '<div><span>Condomínio</span><b>' + U.brl(im.condominio) + '/mês</b></div><div><span>IPTU</span><b>' + U.brl(im.iptu) + '/ano</b></div>';
-  var baseMsg = 'Olá, Rafael! Tenho interesse no imóvel ' + im.titulo + ' (Cód. ' + im.codigo + ').';
-  $('b-wa').href = U.wa(baseMsg + '\n' + url);
+  /* Mensagem com os dados reais do anúncio (valor omitido quando não informado) */
+  var baseMsg = 'Olá! Encontrei este imóvel no seu site e gostaria de receber mais informações.\n\n' +
+    'Imóvel: ' + im.titulo + '\nCódigo: ' + im.codigo +
+    (im.preco ? '\nValor: ' + U.preco(im) : '') +
+    '\nLink: ' + url;
+  $('b-wa').href = U.wa(baseMsg);
 
   $('visit-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -70,7 +94,7 @@
       el.style.borderColor = v ? '' : 'var(--error)'; if (!v && ok) { el.focus(); ok = false; }
     });
     if (!ok) { U.toast('Preencha nome e WhatsApp para agendar'); return; }
-    var msg = baseMsg + '\n\nNome: ' + f.elements.nome.value + '\nWhatsApp: ' + f.elements.tel.value + '\nPreferência: ' + f.elements.pref.value + '\n' + url;
+    var msg = baseMsg + '\n\nNome: ' + f.elements.nome.value + '\nWhatsApp: ' + f.elements.tel.value + '\nPreferência: ' + f.elements.pref.value;
     window.open(U.wa(msg), '_blank', 'noopener');
   });
 
@@ -81,7 +105,11 @@
   $('p-fav').classList.toggle('is-on', U.isFav(im.codigo));
   $('p-share').addEventListener('click', function () {
     if (navigator.share) { navigator.share({ title: im.titulo, url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { U.toast('Link copiado'); });
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { U.toast('Link copiado'); }, function () { window.prompt('Copie o link do imóvel:', url); });
+    } else {
+      window.prompt('Copie o link do imóvel:', url);
+    }
   });
 
   /* Semelhantes */
