@@ -5,7 +5,7 @@
    ========================================================= */
 window.SITE = {
   corretor: 'José Luiz',
-  creci: 'CRECI-PR [Número do CRECI]',
+  creci: 'CRECI-PR 15.905 F',
   whatsapp: '5544991794422',
   telefone: '(44) 99179-4422',
   email: 'jlesperanca@msn.com',
