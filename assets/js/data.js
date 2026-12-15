@@ -166,9 +166,9 @@ window.LANCAMENTOS = [
   { nome: 'Atrium Residence', bairro: 'Zona 07', status: 'Em obras', entrega: 'Entrega: Dez/2027', rotulo: 'A partir de', preco: 890000, foto: 'lanc-atrium' },
   { nome: 'Horizonte Parque', bairro: 'Zona 01', status: 'Lançamento', entrega: 'Entrega: Out/2028', rotulo: 'A partir de', preco: 1240000, foto: 'lanc-horizonte' },
   { nome: 'Reserva das Palmeiras', bairro: 'Eurogarden', status: 'Pronto para construir', entrega: 'Entrega imediata', rotulo: 'Lotes a partir de', preco: 620000, foto: 'lanc-palmeiras' },
-  /* Novos lançamentos — bairro, entrega, preço e foto definitivos a confirmar */
-  { nome: 'Acqualina', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'ra1089-edificio' },
-  { nome: 'Open Life', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'ra1104-fachada' },
-  { nome: 'Wyou', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'ra1127-cobertura' },
-  { nome: 'Ária Home', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'ra1042-fachada' }
+  /* Novos lançamentos — bairro, entrega e preço definitivos a confirmar */
+  { nome: 'Acqualina', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'lanc-acqualina' },
+  { nome: 'Open Life', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'lanc-open-life' },
+  { nome: 'Wyou', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'lanc-wyou' },
+  { nome: 'Ária Home', bairro: '', status: 'Lançamento', entrega: 'Consulte a previsão de entrega', rotulo: 'Valores', preco: null, foto: 'lanc-aria-home' }
 ];
