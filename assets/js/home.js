@@ -55,8 +55,8 @@
     return '<article class="launch reveal" style="--d:' + (n * 0.08) + 's">' +
       '<div class="launch__media"><img src="' + U.img(l.foto) + '" alt="" loading="lazy"><span class="tag tag--blue">' + l.status + '</span></div>' +
       '<div class="launch__body"><span class="launch__when">' + U.ico('cal') + l.entrega + '</span>' +
-      '<h3>' + l.nome + '</h3><p>' + l.bairro + ', Maringá — PR</p>' +
-      '<div class="launch__price"><div><small>' + l.rotulo + '</small><b>' + U.brl(l.preco) + '</b></div>' +
+      '<h3>' + l.nome + '</h3><p>' + (l.bairro ? l.bairro + ', ' : '') + 'Maringá — PR</p>' +
+      '<div class="launch__price"><div><small>' + l.rotulo + '</small><b>' + (l.preco ? U.brl(l.preco) : 'Sob consulta') + '</b></div>' +
       '<a href="' + U.wa(msg) + '" target="_blank" rel="noopener">Conhecer ' + U.ico('arrow') + '</a></div></div></article>';
   }).join('');
 
